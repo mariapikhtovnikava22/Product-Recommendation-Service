@@ -1,0 +1,15 @@
+version: '3.9'
+
+services:
+
+  rec_api:
+    build:
+      context: .
+      dockerfile: rec_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    entrypoint: /app/entrypoint.sh
