@@ -16,6 +16,7 @@ class ProcessingService:
         self.purchase_cost = 10.0
         self.top_n = 5
         self.max_brand_count = 2
+        self.recent_events_limit = 200
 
     def _compute_interest(self, df: DataFrame) -> DataFrame:
         df["interest"] = (
@@ -50,7 +51,9 @@ class ProcessingService:
 
     def recommend_for_new_user(self, df: DataFrame) -> list[int]:
         df = self._compute_interest(df)
-        df = self.repo.sort_by_many_fields(df, sort_fields=["date", "interest"], ascending=[False, False])
+        df = self.repo.sort_by(df, sort_field="date", ascending=False)
+        df = df.head(self.recent_events_limit)
+        df = self.repo.sort_by(df, sort_field="interest", ascending=False)
         data = self.repo.get_pydantic_model(df)
         return self._limit_by_brand(data)
 
@@ -59,6 +62,6 @@ class ProcessingService:
         df = df[df["interest"] > 0]
 
         grouped = self.repo.group_by(df, by=["pid", "brand"], agg_field="interest", as_index=False)
-        sorted_grouped = self.repo.sort_by_many_fields(grouped, sort_fields=["interest"], ascending=[False])
+        sorted_grouped = self.repo.sort_by(grouped, sort_field="interest", ascending=False)
         data = self.repo.get_pydantic_model(sorted_grouped)
         return self._limit_by_brand(data)

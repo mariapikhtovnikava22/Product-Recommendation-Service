@@ -32,8 +32,8 @@ class CSVRepository:
         grouped = df.groupby(by, as_index=as_index)[agg_field].sum().reset_index()
         return grouped
 
-    def sort_by_many_fields(self, df: DataFrame, sort_fields: List[str], ascending: List[bool]) -> DataFrame:
-        df = df.sort_values(by=sort_fields, ascending=ascending)
+    def sort_by(self, df: DataFrame, sort_field: str, ascending: bool) -> DataFrame:
+        df = df.sort_values(by=sort_field, ascending=ascending)
         return df
 
     def get_pydantic_model(self, df: DataFrame) -> List[UserAggregatedInterest]:
