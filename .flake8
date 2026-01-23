@@ -3,6 +3,7 @@
 ignore =
     D,
     S104,
+    W503,
     WPS100,
     WPS110,
     WPS115,

@@ -69,3 +69,5 @@ migrations/*.pyc
 #Pytest
 .pytest_cache/
 
+#Others
+data/

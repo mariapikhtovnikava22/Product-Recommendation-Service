@@ -11,3 +11,5 @@ class AppConfig:
     DEBUG = env.bool("DEBUG", default=False)
     PROJECT_NAME = env.str("PROJECT_NAME", default="product-recommendation-service")
     PROTOCOL = env.str("APP_PROTOCOL", default="http")
+
+    CSV_PATH = env.str("CSV_PATH", default=r"app/data")
